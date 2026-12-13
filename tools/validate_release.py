@@ -101,9 +101,10 @@ def main():
             n for n in expected
             if not n.startswith('scenemachine/src/Libraries/')
             or (
-                'docs' not in PurePosixPath(n).parts
+                not {'docs', 'tests', 'examples'} & set(PurePosixPath(n).parts)
+                and PurePosixPath(n).name not in {'tests.lua', '[]WoWInterface.lua'}
                 and (
-                    PurePosixPath(n).suffix.lower() in {'.lua', '.xml', '.toc'}
+                    PurePosixPath(n).suffix.lower() in {'.lua', '.xml'}
                     or PurePosixPath(n).name.upper().startswith(('LICENSE', 'COPYING', 'NOTICE'))
                 )
             )

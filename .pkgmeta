@@ -26,6 +26,20 @@ ignore:
   - scenemachine/src/Libraries/LibDeflate/README.md
   - scenemachine/src/Libraries/LibSerialize-1.1.3/README.md
   - scenemachine/src/Libraries/LibStub/Changelog-LibStub-1.0.2-70000.txt
+  - scenemachine/src/Libraries/LibDeflate/examples
+  - scenemachine/src/Libraries/LibDeflate/LibStub/tests
+  - scenemachine/src/Libraries/LibSerialize-1.1.3/tests.lua
+  - scenemachine/src/Libraries/LibStub/tests
+  - scenemachine/src/Libraries/ChatThrottleLib/ChatThrottleLib.toc
+  - scenemachine/src/Libraries/LibDBIcon-1.0/LibDBIcon-1.0.toc
+  - scenemachine/src/Libraries/LibDBIcon-1.0/LibDBIcon-1.0_TBC.toc
+  - scenemachine/src/Libraries/LibDBIcon-1.0/LibDBIcon-1.0_Vanilla.toc
+  - scenemachine/src/Libraries/LibDBIcon-1.0/LibDBIcon-1.0_Wrath.toc
+  - scenemachine/src/Libraries/LibDeflate/LibDeflate.toc
+  - scenemachine/src/Libraries/LibDeflate/LibStub/LibStub.toc
+  - scenemachine/src/Libraries/LibSerialize-1.1.3/LibSerialize.toc
+  - scenemachine/src/Libraries/LibStub/LibStub.toc
+  - scenemachine/src/Libraries/[[]]WoWInterface.lua
 
 plain-copy:
   - scenemachine/res/data
