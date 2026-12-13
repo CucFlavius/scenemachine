@@ -15,5 +15,8 @@ ignore:
   - docs
   - notes.txt
 
+plain-copy:
+  - scenemachine/res/data
+
 move-folders:
   scenemachine/scenemachine: scenemachine

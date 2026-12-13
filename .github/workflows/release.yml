@@ -24,7 +24,7 @@ jobs:
       - id: validate
         run: python3 tools/validate_release.py --ref "$GITHUB_REF"
       - name: Build with uploads disabled
-        uses: BigWigsMods/packager@e50a250f8705041e40f2fa1ddcb280a686d65aa0 # v2.6.1
+        uses: BigWigsMods/packager@01e8631a69c69d7654c788d152630d5fed9e3812 # v2.7.0
         with:
           args: -d
       - run: python3 tools/validate_release.py --zip-dir .release --ref "$GITHUB_REF"
@@ -47,7 +47,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Upload to GitHub only
-        uses: BigWigsMods/packager@e50a250f8705041e40f2fa1ddcb280a686d65aa0 # v2.6.1
+        uses: BigWigsMods/packager@01e8631a69c69d7654c788d152630d5fed9e3812 # v2.7.0
         with:
           args: -L
         env:
@@ -76,7 +76,7 @@ jobs:
             exit 1
           fi
       - name: Upload to CurseForge project 967740
-        uses: BigWigsMods/packager@e50a250f8705041e40f2fa1ddcb280a686d65aa0 # v2.6.1
+        uses: BigWigsMods/packager@01e8631a69c69d7654c788d152630d5fed9e3812 # v2.7.0
         env:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
         with:
