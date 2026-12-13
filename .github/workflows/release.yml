@@ -35,6 +35,7 @@ jobs:
         with:
           name: scenemachine-preview
           path: .release/*.zip
+          include-hidden-files: true # The validated ZIP is under .release.
           if-no-files-found: error
 
   github:
