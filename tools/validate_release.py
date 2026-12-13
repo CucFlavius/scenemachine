@@ -94,6 +94,7 @@ def main():
         expected = set(subprocess.check_output(
             ["git", "-C", str(ROOT), "ls-files", "-z", "--", "scenemachine/"]
         ).decode().rstrip("\0").split("\0"))
+        expected.add('scenemachine/LICENSE')
         with zipfile.ZipFile(archives[0]) as z:
             require(z.testzip() is None, "ZIP CRC check failed")
             items = [i.filename for i in z.infolist() if not i.is_dir()]
@@ -103,6 +104,8 @@ def main():
             require(len(items) == len(set(items)), "Duplicate ZIP entries")
             missing, extra = expected - set(items), set(items) - expected
             require(not missing and not extra, f"ZIP layout mismatch: missing {sorted(missing)}, extra {sorted(extra)}")
+            require(lf(z.read('scenemachine/LICENSE')) == lf((ROOT / 'LICENSE').read_bytes()),
+                    'Packaged MIT license differs from the repository')
             validate(z.read, manifest, args.ref)
             verify_paths_and_lua(items, z.read)
             print(f"Verified {archives[0]} ({len(items)} files) for Retail {manifest['retail_build']}")
