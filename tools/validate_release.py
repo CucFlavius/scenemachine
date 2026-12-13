@@ -84,6 +84,9 @@ def main():
     parser.add_argument("--zip-dir", type=Path)
     args = parser.parse_args()
     manifest = json.loads((ROOT / "docs/retail-data.json").read_text())
+    target = os.getenv('SCENEMACHINE_RELEASE_BUILD')
+    if target:
+        require(manifest['retail_build'] == target, f'Expected Retail build {target}')
     candidate = validate(lambda n: (ROOT / n).read_bytes(), manifest, args.ref)
     if args.zip_dir:
         archives = list(args.zip_dir.glob("*.zip"))

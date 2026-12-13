@@ -9,6 +9,9 @@ on:
 permissions:
   contents: read
 
+env:
+  SCENEMACHINE_RELEASE_BUILD: '12.1.7.71423'
+
 jobs:
   preview:
     name: Validate and build preview

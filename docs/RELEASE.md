@@ -1,7 +1,7 @@
 # Releasing SceneMachine
 
 - Review the Retail data and compatibility together. The TOC interface must match
-  the build recorded in `docs/retail-data.json`. Its five LF-normalized hashes
+  the build pinned in the workflow and recorded in `docs/retail-data.json`. Its five LF-normalized hashes
   describe the reviewed data. Refresh the manifest when regenerating, never to
   work around a checksum mismatch. The current manifest notes the 1,896 still-live
   animation records retained from the last release when local archive reads failed.
