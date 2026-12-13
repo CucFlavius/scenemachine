@@ -14,6 +14,18 @@ ignore:
   - psd
   - docs
   - notes.txt
+  # Keep runtime code and licenses, not vendor developer documentation.
+  - scenemachine/src/Libraries/ChatThrottleLib/Changelog-ChatThrottleLib-v22.txt
+  - scenemachine/src/Libraries/ChatThrottleLib/README.txt
+  - scenemachine/src/Libraries/libdatabroker-1-1/Changelog-libdatabroker-1-1-v1.1.4.txt
+  - scenemachine/src/Libraries/libdatabroker-1-1/README.textile
+  - scenemachine/src/Libraries/LibDBIcon-1.0/CHANGES.txt
+  - scenemachine/src/Libraries/LibDeflate/changelog.md
+  - scenemachine/src/Libraries/LibDeflate/docs
+  - scenemachine/src/Libraries/LibDeflate/libdeflate-1.0.2-1.rockspec
+  - scenemachine/src/Libraries/LibDeflate/README.md
+  - scenemachine/src/Libraries/LibSerialize-1.1.3/README.md
+  - scenemachine/src/Libraries/LibStub/Changelog-LibStub-1.0.2-70000.txt
 
 plain-copy:
   - scenemachine/res/data

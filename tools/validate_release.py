@@ -96,6 +96,18 @@ def main():
         ).decode().rstrip("\0").split("\0"))
         # Packager excludes hidden project metadata (e.g. .vscode and nested .pkgmeta).
         expected = {n for n in expected if not any(part.startswith('.') for part in PurePosixPath(n).parts)}
+        # Vendor folders ship loadable code/manifests and license notices, not developer material.
+        expected = {
+            n for n in expected
+            if not n.startswith('scenemachine/src/Libraries/')
+            or (
+                'docs' not in PurePosixPath(n).parts
+                and (
+                    PurePosixPath(n).suffix.lower() in {'.lua', '.xml', '.toc'}
+                    or PurePosixPath(n).name.upper().startswith(('LICENSE', 'COPYING', 'NOTICE'))
+                )
+            )
+        }
         expected.add('scenemachine/LICENSE')
         with zipfile.ZipFile(archives[0]) as z:
             require(z.testzip() is None, "ZIP CRC check failed")
