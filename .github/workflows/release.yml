@@ -1,17 +1,83 @@
-name: Package (Release)
+name: Package (SceneMachine)
 on:
+  pull_request:
   push:
-    tags:
-      - '*'
-      - '!**-dev**'
+    branches: ['**']
+    tags: ['*', '!**-dev**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  build:
+  preview:
+    name: Validate and build preview
     runs-on: ubuntu-latest
+    outputs:
+      curseforge: ${{ steps.validate.outputs.curseforge }}
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y lua5.4
+      - id: validate
+        run: python3 tools/validate_release.py --ref "$GITHUB_REF"
+      - name: Build with uploads disabled
+        uses: BigWigsMods/packager@e50a250f8705041e40f2fa1ddcb280a686d65aa0 # v2.6.1
+        with:
+          args: -d
+      - run: python3 tools/validate_release.py --zip-dir .release --ref "$GITHUB_REF"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: scenemachine-preview
+          path: .release/*.zip
+          if-no-files-found: error
 
-      - name: Create Package
-        uses: BigWigsMods/packager@v2
+  github:
+    name: Publish to GitHub Releases
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: preview
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Upload to GitHub only
+        uses: BigWigsMods/packager@e50a250f8705041e40f2fa1ddcb280a686d65aa0 # v2.6.1
+        with:
+          args: -L
         env:
           GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+
+  curseforge:
+    name: Publish to CurseForge
+    if: github.event_name == 'push' && needs.preview.outputs.curseforge == 'true'
+    needs: preview
+    runs-on: ubuntu-latest
+    environment: curseforge-release
+    concurrency:
+      group: scenemachine-curseforge-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require the protected release token
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          if [[ -z "$CF_API_TOKEN" ]]; then
+            echo '::error::Set CF_API_TOKEN on the curseforge-release environment'
+            exit 1
+          fi
+      - name: Upload to CurseForge project 967740
+        uses: BigWigsMods/packager@e50a250f8705041e40f2fa1ddcb280a686d65aa0 # v2.6.1
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        with:
+          args: -p 967740

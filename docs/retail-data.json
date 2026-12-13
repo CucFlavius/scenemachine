@@ -1,0 +1,33 @@
+{
+  "retail_build": "12.1.7.71423",
+  "community_listfile_tag": "202612130245",
+  "sha256_lf": {
+    "data.lua": "7d769edbe4ed78ec36625a407c43959218829272ca7eba12223f433ce694f922",
+    "animdata.lua": "156fb57380aed2d5c7952c130593569e454e0d9dd6937f5f0fde930eb4eb6b55",
+    "creature.lua": "19260b29c0805c7ce7220edee642a67d1edbbd2ba210b5b62f567655ab852ed8",
+    "creature2display.lua": "bffd5ea8e24cf5fefa54825190a20e5fb9252746b1c87754e9a087abce9ba065",
+    "lightdata.lua": "1cf414c2a735987202234e43cf1fc19f549a3e869c3ebd53948333961d654336"
+  },
+  "coverage": {
+    "data.lua": {
+      "fresh_ids": 65571,
+      "preserved_archive_read_fallbacks": 0
+    },
+    "animdata.lua": {
+      "fresh_ids": 115054,
+      "preserved_archive_read_fallbacks": 1896
+    },
+    "creature.lua": {
+      "fresh_ids": 23349,
+      "preserved_archive_read_fallbacks": 0
+    },
+    "creature2display.lua": {
+      "fresh_ids": 23349,
+      "preserved_archive_read_fallbacks": 0
+    },
+    "lightdata.lua": {
+      "fresh_ids": 15,
+      "preserved_archive_read_fallbacks": 0
+    }
+  }
+}
