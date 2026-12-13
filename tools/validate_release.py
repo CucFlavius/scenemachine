@@ -94,6 +94,8 @@ def main():
         expected = set(subprocess.check_output(
             ["git", "-C", str(ROOT), "ls-files", "-z", "--", "scenemachine/"]
         ).decode().rstrip("\0").split("\0"))
+        # Packager excludes hidden project metadata (e.g. .vscode and nested .pkgmeta).
+        expected = {n for n in expected if not any(part.startswith('.') for part in PurePosixPath(n).parts)}
         expected.add('scenemachine/LICENSE')
         with zipfile.ZipFile(archives[0]) as z:
             require(z.testzip() is None, "ZIP CRC check failed")
